@@ -33,6 +33,7 @@
 \newcommand{\hocphan}{Học máy}
 \newcommand{\lophocphan}{KHMT K22}
 \newcommand{\hocky}{Học kỳ 1, năm học 2026--2027}
+\newcommand{\tendetaithuong}{So sánh các thuật toán học máy truyền thống trong dự đoán tương tác thuốc dựa trên cấu trúc hóa học}
 \newcommand{\tendetai}{SO SÁNH CÁC THUẬT TOÁN HỌC MÁY TRUYỀN THỐNG TRONG DỰ ĐOÁN TƯƠNG TÁC THUỐC DỰA TRÊN CẤU TRÚC HÓA HỌC}
 \newcommand{\tenbaitoan}{dự đoán tương tác thuốc} % dùng trong tên Chương 1 và 2
 \newcommand{\giangvien}{TS. Nguyễn Tuấn Anh}  % thêm học hàm/học vị nếu cần
@@ -42,7 +43,7 @@
 \newcommand{\svBten}{Hoàng Bảo Ngọc}
 \newcommand{\svBma}{DTC235160033}
 \newcommand{\diadiem}{Thái Nguyên}
-\newcommand{\thoigian}{tháng 11 năm 2026}
+\newcommand{\thoigian}{tháng 12 năm 2026}
 
 % ---------------- Trang giấy & phông chữ ----------------
 \usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm,
@@ -280,10 +281,10 @@
 % ---------------- Lời cam đoan ----------------
 \unnumberedchapter{LỜI CAM ĐOAN}
 
-Chúng em xin cam đoan báo cáo tiểu luận ``\textit{\tendetai}'' là kết quả
+Chúng em xin cam đoan báo cáo tiểu luận ``\textit{\tendetaithuong}'' là kết quả
 làm việc của nhóm dưới sự hướng dẫn của giảng viên \giangvien. Các số liệu,
 kết quả thực nghiệm trình bày trong báo cáo là trung thực, được tạo ra từ
-mã nguồn của nhóm và có thể chạy lại được. Mọi tài liệu, mã nguồn, dữ liệu
+chương trình của nhóm và có thể chạy lại được. Mọi tài liệu, dữ liệu
 tham khảo đều được trích dẫn đầy đủ trong danh mục tài liệu tham khảo.
 
 Khai báo sử dụng công cụ AI tạo sinh. Nhóm có sử dụng công cụ AI tạo sinh để
@@ -298,11 +299,9 @@ nhiệm trước giảng viên và nhà trường.
 \begin{minipage}{0.5\textwidth}
   \centering
   \textit{\diadiem, ngày \dots\ tháng \dots\ năm \dots}\\
-  Nhóm sinh viên thực hiện\\
+  Sinh viên thực hiện\\
   \textit{(Ký và ghi rõ họ tên)}\\[2cm]
-  \begin{tabular}{@{}c@{\hspace{1.5cm}}c@{}}
-    \svAten & \svBten
-  \end{tabular}
+  \svAten
 \end{minipage}
 
 % ---------------- Lời cảm ơn ----------------
@@ -311,8 +310,7 @@ nhiệm trước giảng viên và nhà trường.
 Chúng em xin chân thành cảm ơn thầy \giangvien{} đã giảng dạy học phần Học
 máy, cung cấp bài giảng, mã nguồn mẫu và bộ tiêu chí đánh giá giúp nhóm định
 hướng thực hiện đề tài. Chúng em cũng cảm ơn Khoa Công nghệ Thông tin, Trường
-Đại học Công nghệ Thông tin và Truyền thông đã tạo điều kiện học tập, và cơ sở
-dữ liệu DrugBank đã cấp quyền sử dụng dữ liệu cho mục đích học thuật.
+Đại học Công nghệ Thông tin và Truyền thông đã tạo điều kiện học tập.
 
 Do thời gian và kiến thức về lĩnh vực dược học còn hạn chế, báo cáo không
 tránh khỏi thiếu sót. Chúng em rất mong nhận được ý kiến đóng góp của thầy để
@@ -327,7 +325,7 @@ hoàn thiện đề tài.
 Bảng~\ref{tab:phancong} liệt kê các nhiệm vụ chính của từng thành viên trong
 quá trình thực hiện đề tài.
 
-\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|p{3.4cm}|X|>{\centering\arraybackslash}p{2.5cm}|}
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.5cm}|}
 \caption{Phân công nhiệm vụ}\label{tab:phancong}\\
   \hline
   \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên} & \textbf{Nhiệm vụ phụ trách} & \textbf{Mức độ hoàn thành} \\ \hline
@@ -337,16 +335,16 @@ quá trình thực hiện đề tài.
   \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên} & \textbf{Nhiệm vụ phụ trách} & \textbf{Mức độ hoàn thành} \\ \hline
 \endhead
   1 & \svAten &
-    -- Chọn đề tài; phát biểu bài toán, mục tiêu và chỉ số đánh giá\newline
-    -- Trích xuất dữ liệu từ DrugBank; làm sạch và xử lý chất lượng dữ liệu\newline
-    -- Xây dựng đặc trưng cặp thuốc, chia tập và quy trình huấn luyện\newline
-    -- Huấn luyện, đánh giá và phân tích lỗi các mô hình\newline
+    -- Huấn luyện, đối sánh Logistic Regression, Random Forest, SVM, XGBoost\newline
+    -- Phân tích lỗi, độ quan trọng đặc trưng và đường cong học tập\newline
+    -- Tối ưu siêu tham số; mở rộng sang Extra Trees và tổ hợp Soft Voting\newline
+    -- Đánh giá tổng quát hóa cho thuốc mới và ảnh hưởng của cách lấy mẫu âm\newline
     -- Viết báo cáo & \\ \hline
   2 & \svBten &
-    -- Tìm, tổng hợp tài liệu tham khảo và các công trình liên quan\newline
-    -- Khảo sát, thống kê mô tả dữ liệu và xây dựng tập mẫu âm\newline
-    -- Tổng hợp cơ sở lý thuyết các thuật toán và các chỉ số đánh giá\newline
-    -- Cải tiến đặc trưng, tối ưu siêu tham số và thử các mô hình tổ hợp\newline
+    -- Trích xuất dữ liệu từ DrugBank; làm sạch và chuẩn hóa cấu trúc\newline
+    -- Khảo sát, thống kê mô tả và phân tích quan hệ đặc trưng -- nhãn\newline
+    -- Xây dựng tập mẫu âm hạn chế thiên lệch theo bậc\newline
+    -- Xây dựng đặc trưng cặp thuốc và chia tập dữ liệu\newline
     -- Viết báo cáo & \\ \hline
 \end{xltabular}
 
@@ -358,7 +356,7 @@ quá trình thực hiện đề tài.
 % ---------------- Danh mục từ viết tắt ----------------
 \unnumberedchapter{DANH MỤC TỪ VIẾT TẮT}
 
-\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|p{2.6cm}|X|}
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
   \hline
   \rowcolor{black!8}\textbf{STT} & \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \hline
 \endfirsthead
@@ -429,10 +427,29 @@ Mục tiêu cụ thể:
   \item Đánh giá khả năng tổng quát hóa khi gặp thuốc mới (chia theo nhóm thuốc).
 \end{itemize}
 
-Nhiệm vụ: (1) trích xuất, khảo sát, tiền xử lý dữ liệu; (2) biểu diễn
-thuốc bằng vân tay phân tử; (3) huấn luyện, đánh giá các mô hình Logistic
-Regression, Random Forest, SVM, XGBoost; (4) tối ưu siêu tham số, cải tiến và
-lựa chọn mô hình cuối.
+Nhiệm vụ cụ thể:
+\begin{itemize}
+  \item Trích xuất bảng thuốc và bảng cặp tương tác từ tệp XML của DrugBank
+        5.1 theo kiểu đọc tuần tự; chuẩn hóa chuỗi SMILES (tách thành phần lớn
+        nhất, trung hòa điện tích, loại cấu trúc không hợp lệ) và khử trùng lặp
+        theo InChIKey.
+  \item Sinh tập mẫu âm trong nhóm thuốc có ít nhất một tương tác để hạn chế
+        thiên lệch theo bậc, tạo bộ dữ liệu 100.000 cặp cân bằng lớp.
+  \item Mã hóa mỗi thuốc thành vectơ vân tay Morgan bán kính 2 (1.024 bit)
+        ghép với 167 khóa MACCS; xây dựng và so sánh các cách biểu diễn cặp
+        thuốc: ghép nối, toán tử đối xứng và biến thể bổ sung đặc trưng hóa lý.
+  \item Thiết kế quy trình huấn luyện không rò rỉ nhãn: gói mọi bước tiền xử
+        lý trong \texttt{Pipeline}, chia hold-out phân tầng 80/20 và kiểm định
+        chéo phân tầng 5-fold trên phần huấn luyện.
+  \item Huấn luyện và đối sánh công bằng Logistic Regression, Random Forest,
+        SVM nhân RBF, XGBoost trên cùng dữ liệu, cùng cách chia và cùng bộ chỉ số.
+  \item Phân tích lỗi theo bậc thuốc và theo độ tương đồng cấu trúc, đánh giá
+        độ quan trọng đặc trưng, đường cong học tập và mức phụ thuộc thứ tự cặp.
+  \item Tối ưu siêu tham số bằng tìm kiếm ngẫu nhiên, mở rộng sang Extra Trees
+        và tổ hợp Soft Voting; đo đóng góp của từng cải tiến.
+  \item Đánh giá khả năng tổng quát hóa theo chế độ chia nhóm thuốc (S1, S2) và
+        đo ảnh hưởng của cách lấy mẫu âm tới kết quả.
+\end{itemize}
 
 \section*{3. Đối tượng và phạm vi nghiên cứu}
 \begin{itemize}
@@ -454,7 +471,7 @@ phân tầng 5-fold trên tập huấn luyện và một tập kiểm tra giữ 
 
 
 \section*{5. Bố cục báo cáo}
-Ngoài phần Mở đầu, Kết luận và Tài liệu tham khảo, báo cáo gồm
+Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục, báo cáo gồm
 3 chương:
 \begin{itemize}
   \item Chương 1. Tổng quan về tương tác thuốc và cơ sở lý thuyết:
@@ -463,8 +480,8 @@ Ngoài phần Mở đầu, Kết luận và Tài liệu tham khảo, báo cáo g
         phân tử và đặc trưng hóa lý; phát biểu bài toán dưới góc nhìn học máy;
         trình bày nền tảng toán học của các thuật toán, các chỉ số đánh giá và
         tổng quan các công trình nghiên cứu liên quan.
-  \item Chương 2. Phương pháp đề xuất và thiết kế quy trình thực
-        nghiệm: trình bày chi tiết quy trình từ dữ liệu thô DrugBank
+  \item Chương 2. Xây dựng dữ liệu và thiết kế thực nghiệm: trình bày
+        chi tiết quy trình từ dữ liệu thô DrugBank
         $\rightarrow$ làm sạch, khảo sát, xây dựng mẫu âm $\rightarrow$ vectơ
         đặc trưng cặp thuốc $\rightarrow$ chia tập, lựa chọn thuật toán và cấu
         hình huấn luyện, đánh giá.
@@ -579,14 +596,13 @@ dự đoán được. Việc một phân tử có bị một enzyme chuyển hó
 được vào một thụ thể hay không, phụ thuộc vào các mảnh cấu trúc (nhóm chức,
 khung vòng) của phân tử đó. Hai thuốc có cấu trúc giống nhau thường đi qua cùng
 các enzyme và gắn vào cùng các đích, nên thường có hồ sơ tương tác giống nhau --
-đây chính là giả thuyết nền của Vilar \textit{et al.} \cite{vilar2012} và của
-toàn bộ hướng dự đoán DDI dựa trên cấu trúc.
+đây chính là giả thuyết nền của toàn bộ hướng dự đoán DDI dựa trên cấu trúc.
 
 \subsection{Nguồn dữ liệu: cơ sở dữ liệu DrugBank}
 DrugBank \cite{wishart2018} là cơ sở dữ liệu thuốc được dùng phổ biến nhất
 trong các nghiên cứu dự đoán DDI. Mỗi bản ghi thuốc chứa định danh
-(\texttt{DB} + 5 chữ số), tên, phân loại (\texttt{small molecule} hoặc
-\texttt{biotech}), trạng thái phê duyệt, cấu trúc hóa học dưới dạng SMILES và
+(\texttt{DB} + 5 chữ số), tên, phân loại (small molecule hoặc
+biotech), trạng thái phê duyệt, cấu trúc hóa học dưới dạng SMILES và
 InChIKey, cùng danh sách tương tác với các thuốc khác kèm mô tả bằng văn bản.
 Ba đặc điểm của dữ liệu DrugBank chi phối cách xây dựng bài toán học máy:
 \begin{enumerate}
@@ -617,7 +633,7 @@ không được biểu diễn tường minh mà suy ra từ hóa trị, nên $|V
 nguyên tử nặng (heavy atoms). Mọi đặc trưng cấu trúc đều là hàm của đồ thị này.
 
 \subsection{Chuỗi SMILES}
-SMILES (Simplified Molecular-Input Line-Entry System) \cite{weininger1988} là
+SMILES (Simplified Molecular-Input Line-Entry System) là
 cách viết đồ thị phân tử thành một chuỗi ký tự ASCII bằng cách duyệt theo chiều
 sâu trên đồ thị. Quy tắc chính:
 \begin{itemize}
@@ -641,7 +657,7 @@ một cấu trúc.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig19_cau_truc_smiles.png}
-  \caption{Cấu trúc hai chiều và chuỗi SMILES của bốn thuốc phân tử nhỏ}
+  \caption{Cấu trúc và chuỗi SMILES của bốn thuốc}
   \label{fig:cautrucsmiles}
 \end{figure}
 
@@ -716,8 +732,7 @@ Nếu giữ nguyên số lần xuất hiện thay vì chỉ 0/1, ta có vân tay
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig20_morgan_ban_kinh.png}
-  \caption{Vùng lân cận bán kính $r = 0, 1, 2$ quanh một nguyên tử của Aspirin
-           và mảnh cấu trúc tương ứng được mã hóa thành một bit}
+  \caption{Vùng lân cận bán kính $r = 0, 1, 2$ và mảnh cấu trúc tương ứng}
   \label{fig:morganbankinh}
 \end{figure}
 
@@ -742,7 +757,7 @@ vectơ 167 bit (bit 0 không dùng). Hình~\ref{fig:maccskhoa} minh họa hai kh
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig21_maccs_khoa.png}
-  \caption{Hai khóa MACCS và các mảnh con khớp mẫu SMARTS tương ứng}
+  \caption{Hai khóa MACCS và mảnh con tương ứng}
   \label{fig:maccskhoa}
 \end{figure}
 
@@ -777,7 +792,7 @@ không phải 0,9 như trực giác thông thường về tỷ lệ phần trăm
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.78\textwidth]{fig22_tanimoto.png}
-  \caption{Ma trận độ tương đồng Tanimoto giữa sáu thuốc thuộc ba nhóm cấu trúc}
+  \caption{Độ tương đồng Tanimoto giữa sáu thuốc}
   \label{fig:tanimoto}
 \end{figure}
 
@@ -798,7 +813,7 @@ của phân tử. Nhóm đại lượng này cũng là cơ sở của
   \label{tab:hoaly}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm}
-                               >{\raggedright\arraybackslash}p{3.4cm} X}
+                               >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Đại lượng} & \textbf{Ý nghĩa} & \textbf{Liên quan tới tương tác thuốc} \\
     \midrule
@@ -1019,7 +1034,7 @@ Nhược điểm: một cây phát triển hết độ sâu có phương sai r�
                   text width=1.7cm,align=center},
       mui/.style={-{Stealth[length=2mm]},thick}]
     % bagging
-    \node[font=\small\bfseries] at (-4.2,1.5) {(a) Bagging (Random Forest)};
+    \node[font=\small\bfseries] at (-4.2,2.15) {(a) Bagging (Random Forest)};
     \node[hop] (d) at (-6.4,0.3) {Dữ liệu};
     \node[cay] (c1) at (-4.2,1.2) {Cây 1};
     \node[cay] (c2) at (-4.2,0.3) {Cây 2};
@@ -1030,7 +1045,7 @@ Nhược điểm: một cây phát triển hết độ sâu có phương sai r�
     \node[align=center,text width=4.6cm] at (-4.2,-2.3)
       {Các cây học song song, độc lập\\$\rightarrow$ giảm phương sai};
     % boosting
-    \node[font=\small\bfseries] at (3.5,1.5) {(b) Boosting (XGBoost)};
+    \node[font=\small\bfseries] at (3.5,2.15) {(b) Boosting (XGBoost)};
     \node[hop,text width=1.3cm] (d2) at (0.3,0.3) {Dữ liệu};
     \node[cay,text width=1.2cm] (b1) at (2.5,0.3) {Cây 1};
     \node[cay,text width=1.2cm] (b2) at (4.8,0.3) {Cây 2};
@@ -1041,7 +1056,7 @@ Nhược điểm: một cây phát triển hết độ sâu có phương sai r�
     \node[align=center,text width=5.4cm] at (3.7,-2.3)
       {Cây sau học phần dư của cây trước\\$\rightarrow$ giảm độ chệch};
   \end{tikzpicture}
-  \caption{Hai cách tổ hợp cây quyết định: bagging và boosting}
+  \caption{Bagging và boosting}
   \label{fig:baggingboosting}
 \end{figure}
 
@@ -1227,7 +1242,7 @@ từ bốn ô của ma trận nhầm lẫn (Bảng~\ref{tab:nhamlan}).
 
 \begin{table}[H]
   \centering
-  \caption{Ma trận nhầm lẫn và ý nghĩa trong bài toán dự đoán tương tác thuốc}
+  \caption{Ma trận nhầm lẫn và ý nghĩa của bốn ô}
   \label{tab:nhamlan}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm}
@@ -1278,7 +1293,7 @@ là chỉ số phù hợp để làm chỉ số chính.
 Khi hai lớp mất cân bằng nặng, đường cong Precision--Recall (và AUPR) phản ánh
 chất lượng tốt hơn ROC, vì ROC không nhạy với số lượng lớn mẫu âm dễ phân loại.
 Đây là lý do nhiều nghiên cứu DDI gần đây (vd. Zhang \textit{et al.}
-\cite{zhang2017}, Deng \textit{et al.} \cite{deng2020}) báo cáo AUPR.
+Deng \textit{et al.} \cite{deng2020}) báo cáo AUPR.
 
 \subsection{Kiểm định chéo}
 Đánh giá trên một lần chia dữ liệu cho ước lượng có phương sai lớn.
@@ -1338,7 +1353,7 @@ và loại mọi cặp chứa chúng khỏi tập huấn luyện (Hình~\ref{fig
         {Mỗi cặp được xếp vào S1 hoặc S2 theo số thuốc mới mà nó chứa.};
     \end{scope}
   \end{tikzpicture}
-  \caption{Hai cách chia dữ liệu để đánh giá: theo cặp và theo nhóm thuốc}
+  \caption{Hai cách chia dữ liệu để đánh giá}
   \label{fig:chiatapkiemdinh}
 \end{figure}
 
@@ -1378,32 +1393,20 @@ của không gian tìm kiếm thì không gian đó còn hẹp, nên mở rộng
 \label{sec:lienquan}
 
 \subsection{Các hướng tiếp cận chính}
-Nghiên cứu dự đoán DDI bằng tính toán có thể chia thành ba nhóm theo loại dữ
+Nghiên cứu dự đoán DDI bằng tính toán có thể chia thành hai nhóm theo loại dữ
 liệu và mô hình.
 
-(a) Dựa trên độ tương đồng. Giả thuyết nền: thuốc giống nhau có hồ sơ
-tương tác giống nhau. Vilar \textit{et al.} \cite{vilar2012} tính độ tương đồng
-vân tay giữa các thuốc trên DrugBank và lan truyền nhãn tương tác từ thuốc
-tương đồng sang thuốc đích -- đây là công trình đặt nền cho hướng dựa trên cấu
-trúc. Gottlieb \textit{et al.} \cite{gottlieb2012} mở rộng bằng cách kết hợp bảy
-độ đo tương đồng (cấu trúc, tác dụng phụ, đích tác dụng\dots) trong khung INDI
-và dự đoán được cả tương tác dược động học lẫn dược lực học, đạt AUC từ 0,93 trở
-lên trong kiểm định chéo.
-
-(b) Học máy truyền thống trên đặc trưng tích hợp. Cheng và Zhao
-\cite{cheng2014} ghép đặc trưng hóa học, kiểu hình, điều trị và hệ gen rồi so
-sánh năm thuật toán kinh điển (Naive Bayes, cây quyết định, $k$-NN, hồi quy
-Logistic, SVM). Zhang \textit{et al.} \cite{zhang2017} dùng tám loại dữ liệu
-thuốc (cấu trúc con, đích, enzyme, chất vận chuyển, con đường chuyển hóa, chỉ
-định, tác dụng phụ\dots) trên 548 thuốc và 48.584 tương tác đã biết, kết hợp ba
-phương pháp qua hai luật tổ hợp và đạt AUPR khoảng 0,81 trong kiểm định chéo
-5-fold. Ran \textit{et al.} \cite{ran2022} đi theo hướng ngược lại -- tối giản
-hóa: chỉ dùng vân tay ECFP4 1.024 bit, biểu diễn cặp thuốc bằng phép cộng, trừ
-và tích Hadamard, phân loại bằng rừng ngẫu nhiên; trên 37.496 cặp dương và từng
+(a) Học máy truyền thống trên đặc trưng cấu trúc. Hướng này dựa trên giả thuyết
+thuốc có cấu trúc giống nhau thì có hồ sơ tương tác giống nhau: mỗi thuốc được
+mô tả bằng vân tay phân tử hoặc độ tương đồng với các thuốc khác, rồi đưa vào
+một bộ phân loại thông thường. Tiêu biểu là Ran \textit{et al.} \cite{ran2022}
+với cách làm tối giản: chỉ dùng vân tay ECFP4 1.024 bit, biểu diễn cặp thuốc
+bằng phép cộng, trừ và tích Hadamard, phân loại bằng rừng ngẫu nhiên; trên
+37.496 cặp dương và từng
 ấy cặp âm, mô hình đạt AUROC 0,963 khi chia ngẫu nhiên và 0,903 khi một thuốc
 chưa xuất hiện trong tập huấn luyện.
 
-(c) Học sâu và đồ thị. Ryu \textit{et al.} \cite{ryu2018} đề xuất
+(b) Học sâu và đồ thị. Ryu \textit{et al.} \cite{ryu2018} đề xuất
 DeepDDI: biểu diễn mỗi thuốc bằng hồ sơ tương đồng cấu trúc với toàn bộ tập
 thuốc rồi đưa qua mạng nơ-ron sâu, dự đoán 86 loại tương tác trên khoảng 192
 nghìn cặp của DrugBank -- tức là chuyển bài toán từ nhị phân sang đa lớp.
@@ -1427,10 +1430,10 @@ Bảng~\ref{tab:lienquan} tóm tắt các công trình trên theo đặc trưng,
 toán và kết quả chính được báo cáo.
 
 {\footnotesize
-\begin{xltabular}{\textwidth}{p{2.35cm} >{\raggedright\arraybackslash}p{2.9cm}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.9cm}
                               >{\raggedright\arraybackslash}p{2.5cm}
-                              >{\raggedright\arraybackslash}p{2.3cm} X}
-\caption{Tổng hợp các công trình dự đoán tương tác thuốc tiêu biểu}\label{tab:lienquan}\\
+                              >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+\caption{Tổng hợp các công trình liên quan}\label{tab:lienquan}\\
 \toprule
 \textbf{Công trình} & \textbf{Đặc trưng} & \textbf{Mô hình} & \textbf{Bài toán} & \textbf{Kết quả chính được báo cáo} \\ \midrule
 \endfirsthead
@@ -1439,10 +1442,6 @@ toán và kết quả chính được báo cáo.
 \endhead
 \bottomrule
 \endlastfoot
-Vilar \textit{et al.} 2012 \cite{vilar2012} & Vân tay cấu trúc 2D & Lan truyền theo độ tương đồng & Nhị phân & Đặt nền cho hướng dự đoán DDI từ cấu trúc hóa học \\
-Gottlieb \textit{et al.} 2012 (INDI) \cite{gottlieb2012} & 7 độ đo tương đồng (cấu trúc, đích, tác dụng phụ\dots) & Hồi quy Logistic trên đặc trưng tương đồng & Nhị phân, kèm cơ chế và mức độ & AUC $\geq 0{,}93$ trong kiểm định chéo \\
-Cheng \& Zhao 2014 \cite{cheng2014} & Hóa học, kiểu hình, điều trị, hệ gen & Naive Bayes, cây, $k$-NN, LR, SVM & Nhị phân & So sánh có hệ thống 5 thuật toán truyền thống \\
-Zhang \textit{et al.} 2017 \cite{zhang2017} & 8 loại dữ liệu thuốc & Tổ hợp: gợi ý láng giềng, bước ngẫu nhiên, nhiễu ma trận & Nhị phân; 548 thuốc, 48.584 cặp & AUPR $\approx 0{,}81$ (kiểm định chéo 5-fold) \\
 Ryu \textit{et al.} 2018 (DeepDDI) \cite{ryu2018} & Hồ sơ tương đồng cấu trúc & Mạng nơ-ron sâu & 86 loại tương tác; $\approx$192 nghìn cặp & Chuyển bài toán sang đa lớp \\
 Zitnik \textit{et al.} 2018 (Decagon) \cite{zitnik2018} & Đồ thị protein -- thuốc đa quan hệ & Mạng tích chập đồ thị & Đa nhãn (tác dụng phụ của tổ hợp thuốc) & Vượt các mô hình cơ sở tới 69\% \\
 Deng \textit{et al.} 2020 (DDIMDL) \cite{deng2020} & Cấu trúc con, đích, enzyme, con đường & Mạng sâu đa phương thức & 65 loại sự kiện & Độ chính xác 0,8852; AUPR 0,9208 \\
@@ -1455,8 +1454,9 @@ Ran \textit{et al.} 2022 \cite{ran2022} & Chỉ vân tay ECFP4 1.024 bit & Rừn
 Từ bảng tổng hợp có thể rút ra bốn nhận xét.
 \begin{enumerate}
   \item Xu hướng chung là tăng độ phức tạp của mô hình và số nguồn dữ
-        liệu, từ độ tương đồng đơn giản (2012) tới mạng đồ thị đa quan hệ
-        (2018--2021). Tuy nhiên Ran \textit{et al.} \cite{ran2022} cho thấy chỉ
+        liệu, từ mạng nơ-ron trên hồ sơ tương đồng cấu trúc tới mạng đồ thị đa
+        quan hệ và đồ thị tri thức (2018--2021). Tuy nhiên Ran \textit{et al.}
+        \cite{ran2022} cho thấy chỉ
         riêng vân tay cấu trúc với một mô hình cây đã đạt kết quả cạnh tranh, và
         Deng \textit{et al.} \cite{deng2020} cũng xác nhận cấu trúc con là nguồn
         đặc trưng giàu thông tin nhất. Điều này ủng hộ việc nghiên cứu kỹ nhóm
@@ -1475,7 +1475,7 @@ Từ bảng tổng hợp có thể rút ra bốn nhận xét.
 % =====================================================================
 %  CHƯƠNG 2
 % =====================================================================
-\chapter{Phương pháp đề xuất và thiết kế quy trình thực nghiệm}
+\chapter{Xây dựng dữ liệu và thiết kế thực nghiệm}
 \label{chap:phuongphap}
 
 \section{Tổng quan quy trình đề xuất}
@@ -1501,7 +1501,7 @@ tương ứng với một mục của chương.
     \def\rA{0} \def\rB{-2.55} \def\rC{-5.1} \def\rD{-7.65}
     % hàng 1 (trái -> phải)
     \node[tho]  (xml)  at (0,\rA)     {\texttt{full database.xml}\\\scriptsize DrugBank 5.1\\\scriptsize($\approx$1,6 GB)};
-    \node[xuly] (tr)   at (3.8,\rA)   {Trích xuất\\\scriptsize\texttt{extract\_drugbank.py}};
+    \node[xuly] (tr)   at (3.8,\rA)   {Trích xuất\\\scriptsize từ file XML};
     \node[dt]   (bang) at (7.6,\rA)   {Bảng thuốc +\\bảng cặp tương tác};
     \node[xuly] (lam)  at (11.4,\rA)  {Làm sạch,\\chuẩn hóa SMILES};
     \draw[mui] (xml) -- (tr); \draw[mui] (tr) -- (bang); \draw[mui] (bang) -- (lam);
@@ -1531,8 +1531,7 @@ tương ứng với một mục của chương.
     \draw[mui] (train) -- (cv); \draw[mui] (train) -- (test);
     \node[nhan,below=4pt of cv]    {Mục 2.9};
   \end{tikzpicture}
-  \caption{Quy trình đề xuất: từ dữ liệu thô DrugBank tới vectơ đặc trưng cặp
-           thuốc và mô hình}
+  \caption{Quy trình đề xuất}
   \label{fig:pipeline}
 \end{figure}
 
@@ -1627,14 +1626,14 @@ Nguồn và điều kiện sử dụng. Dữ liệu lấy từ DrugBank \cite{wi
 file \texttt{full database.xml} phiên bản 5.1, xuất ngày 02/01/2025, dung lượng
 khoảng 1,6~GB, tải tại \url{https://go.drugbank.com/releases/latest} sau khi đăng
 ký tài khoản học thuật. Dữ liệu được dùng theo giấy phép học thuật phi thương mại
-của DrugBank, không phân phối công khai. Script \texttt{src/extract\_drugbank.py}
-đọc file XML theo kiểu streaming và tạo ra hai bảng: bảng thuốc
-(\texttt{drugs.csv}: 17.430 thuốc $\times$ 8 cột) và bảng cặp tương tác
-(\texttt{ddi\_pairs.csv.gz}: 1.428.193 cặp duy nhất, gộp từ 2.855.848 bản ghi).
+của DrugBank, không phân phối công khai. File XML được đọc theo kiểu streaming
+để tránh nạp toàn bộ vào bộ nhớ, tạo ra hai bảng: bảng thuốc
+(17.430 thuốc $\times$ 8 cột) và bảng cặp tương tác (1.428.193 cặp duy nhất,
+gộp từ 2.855.848 bản ghi).
 Từ điển dữ liệu được trình bày trong Bảng~\ref{tab:tudien}.
 
 {\small
-\begin{xltabular}{\textwidth}{>{\centering\arraybackslash}p{0.8cm} p{3.6cm} p{2.3cm} X}
+\begin{xltabular}{\textwidth}{>{\centering\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
 \caption{Từ điển dữ liệu}\label{tab:tudien}\\
 \toprule
 \textbf{STT} & \textbf{Tên đặc trưng} & \textbf{Kiểu dữ liệu} & \textbf{Ý nghĩa} \\ \midrule
@@ -1644,17 +1643,17 @@ Từ điển dữ liệu được trình bày trong Bảng~\ref{tab:tudien}.
 \endhead
 \bottomrule
 \endlastfoot
-    \multicolumn{4}{l}{\textit{Bảng thuốc gốc (\texttt{drugs.csv}) -- 17.430 dòng}} \\
+    \multicolumn{4}{l}{\textit{Bảng thuốc gốc -- 17.430 dòng}} \\
     1 & \texttt{drugbank\_id} & Chuỗi & Mã thuốc trong DrugBank (khóa chính), vd. DB00945 \\
     2 & \texttt{name} & Chuỗi & Tên thuốc \\
-    3 & \texttt{type} & Phân loại & \texttt{small molecule} (13.166) hoặc \texttt{biotech} (4.264) \\
+    3 & \texttt{type} & Phân loại & small molecule (13.166) hoặc biotech (4.264) \\
     4 & \texttt{groups} & Phân loại đa trị & Trạng thái: approved, investigational, experimental, withdrawn\dots \\
     5 & \texttt{smiles} & Chuỗi & Cấu trúc hóa học dạng SMILES -- nguồn tạo đặc trưng \\
     6 & \texttt{inchikey} & Chuỗi & Mã băm định danh cấu trúc \\
     7 & \texttt{mol\_weight} & Số thực & Khối lượng phân tử (Da) \\
     8 & \texttt{n\_interactions} & Số nguyên & Số bản ghi tương tác của thuốc trong DrugBank \\
     \midrule
-    \multicolumn{4}{l}{\textit{Bảng mẫu (\texttt{dataset\_pairs.csv.gz}) -- 100.000 dòng}} \\
+    \multicolumn{4}{l}{\textit{Bảng mẫu cặp thuốc -- 100.000 dòng}} \\
     9 & \texttt{drug1}, \texttt{drug2} & Chuỗi & Mã hai thuốc của cặp (drug1 < drug2) \\
     10 & \texttt{label} & Nhị phân & 1 = có tương tác đã ghi nhận; 0 = cặp lấy mẫu âm \\
     11 & \texttt{split} & Phân loại & \texttt{train}/\texttt{test} (hold-out 80/20) \\
@@ -1680,7 +1679,7 @@ các đặc trưng mô tả của thuốc được trình bày trong Bảng~\ref
 
 \begin{table}[H]
   \centering
-  \caption{Thống kê mô tả các đặc trưng mô tả của 2.472 thuốc}
+  \caption{Thống kê mô tả đặc trưng của 2.472 thuốc}
   \label{tab:thongke}
   \small
   \begin{tabular}{lrrrrrrr}
@@ -1702,7 +1701,7 @@ các đặc trưng mô tả của thuốc được trình bày trong Bảng~\ref
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig02_phan_bo_nhan.png}
-  \caption{Phân bố nhãn: (a) dữ liệu gốc, (b) sau khi lấy mẫu âm}
+  \caption{Phân bố nhãn trước và sau khi lấy mẫu âm}
   \label{fig:phanbonhan}
 \end{figure}
 
@@ -1716,7 +1715,7 @@ lớp cân bằng tuyệt đối, nên không cần kỹ thuật cân bằng l�
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig03_phan_bo_mo_ta.png}
-  \caption{Phân bố các đặc trưng mô tả chính của thuốc}
+  \caption{Phân bố các đặc trưng mô tả của thuốc}
   \label{fig:phanbomota}
 \end{figure}
 
@@ -1739,7 +1738,7 @@ lớp cân bằng tuyệt đối, nên không cần kỹ thuật cân bằng l�
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig04_fingerprint.png}
-  \caption{Đặc trưng vân tay phân tử: số bit bật mỗi thuốc và tần suất bật của từng bit}
+  \caption{Mật độ bit của vân tay phân tử}
   \label{fig:fingerprint}
 \end{figure}
 
@@ -1756,20 +1755,20 @@ tuyến tính có điều chuẩn.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.78\textwidth]{fig05_tuong_quan.png}
-  \caption{Ma trận tương quan Spearman giữa các đặc trưng mô tả của thuốc}
+  \caption{Tương quan Spearman giữa các đặc trưng mô tả}
   \label{fig:tuongquan}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{fig06_dac_trung_cap_theo_nhan.png}
-  \caption{Phân bố đặc trưng ở mức cặp thuốc theo nhãn (kèm AUC đơn biến)}
+  \caption{Phân bố đặc trưng cặp thuốc theo nhãn}
   \label{fig:capnhan}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Đặc trưng ở mức cặp thuốc theo nhãn và AUC khi dùng riêng từng đặc trưng}
+  \caption{AUC đơn biến của các đặc trưng cặp thuốc}
   \label{tab:donbien}
   \small
   \begin{tabular}{lccc}
@@ -1789,7 +1788,7 @@ tuyến tính có điều chuẩn.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{fig07_maccs_mi.png}
-  \caption{15 khóa MACCS có thông tin tương hỗ lớn nhất với nhãn}
+  \caption{15 khóa MACCS liên quan nhất tới nhãn}
   \label{fig:maccsmi}
 \end{figure}
 
@@ -1830,8 +1829,8 @@ Các vấn đề chất lượng dữ liệu được định lượng và xử 
 Bảng~\ref{tab:chatluong}; so sánh trước -- sau xử lý ở Hình~\ref{fig:truocsau}.
 
 {\small
-\begin{xltabular}{\textwidth}{p{3.4cm} >{\centering\arraybackslash}p{2.6cm} X}
-\caption{Thống kê các vấn đề chất lượng dữ liệu và cách xử lý}\label{tab:chatluong}\\
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+\caption{Các vấn đề chất lượng dữ liệu và cách xử lý}\label{tab:chatluong}\\
 \toprule
 \textbf{Vấn đề} & \textbf{Số lượng (tỷ lệ)} & \textbf{Cách xử lý và lý do} \\ \midrule
 \endfirsthead
@@ -1857,7 +1856,7 @@ Bảng~\ref{tab:chatluong}; so sánh trước -- sau xử lý ở Hình~\ref{fig
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig01_truoc_sau_lam_sach.png}
-  \caption{So sánh trước -- sau xử lý: (a) số vấn đề, (b) số thuốc qua từng bước lọc}
+  \caption{Số vấn đề và số thuốc qua từng bước lọc}
   \label{fig:truocsau}
 \end{figure}
 
@@ -1877,10 +1876,10 @@ rơi vào tình huống học từ dữ liệu dương và chưa gán nhãn
 
 \begin{table}[H]
   \centering
-  \caption{So sánh hai phương án lấy mẫu âm (cùng 50.000 cặp dương)}
+  \caption{So sánh hai phương án lấy mẫu âm}
   \label{tab:mauam}
   \small
-  \begin{tabularx}{\textwidth}{X >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm}}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm}}
     \toprule
     \textbf{Phương án} & \textbf{Số thuốc dùng để ghép} & \textbf{\% mẫu âm chứa thuốc bậc 0} & \textbf{AUC đơn biến của ``bậc nhỏ hơn''} \\
     \midrule
@@ -1973,7 +1972,7 @@ mã hóa trực tiếp.
   \label{tab:bieudien}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}
-      >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.9cm} X}
+      >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Phương án} & \textbf{Số chiều} & \textbf{Đối xứng} & \textbf{Thông tin được giữ / bị mất} \\
     \midrule
@@ -1990,12 +1989,12 @@ $(A,B)$ và $(B,A)$. Kết quả của cả bốn phương án được so sánh
 Mục~\ref{sec:caitien}.
 
 \subsection{Cài đặt}
-Toàn bộ bước này nằm trong mô-đun \texttt{src/ddi\_features.py} để hai notebook
-huấn luyện dùng chung, bảo đảm mọi mô hình nhìn thấy đúng cùng một cách biểu
-diễn. Ma trận đặc trưng được giữ ở kiểu
+Việc sinh vân tay và ghép vectơ cặp được tách thành một bước dùng chung cho mọi
+thí nghiệm, bảo đảm các mô hình nhìn thấy đúng cùng một cách biểu diễn. Ma trận
+đặc trưng được giữ ở kiểu
 \texttt{uint8} thay vì \texttt{float64}: với 100.000 mẫu $\times$ 2.382 chiều,
-cách này giảm bộ nhớ từ khoảng 1,9~GB xuống 238~MB -- yếu tố quyết định để chạy
-được trên máy RAM 8~GB. Việc ép kiểu sang \texttt{float32} chỉ thực hiện bên
+cách này giảm bộ nhớ từ khoảng 1,9~GB xuống 238~MB. Việc ép kiểu sang
+\texttt{float32} chỉ thực hiện bên
 trong \texttt{Pipeline} cho các mô hình cần (hồi quy Logistic, SVM).
 
 \section{Chia tập và chuẩn bị dữ liệu}
@@ -2041,7 +2040,7 @@ trong \texttt{Pipeline} cho các mô hình cần (hồi quy Logistic, SVM).
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig08_chia_tap.png}
-  \caption{Kích thước và tỷ lệ lớp của các tập dữ liệu}
+  \caption{Tỷ lệ lớp của các tập dữ liệu}
   \label{fig:chiatap}
 \end{figure}
 
@@ -2070,14 +2069,14 @@ từng bit riêng lẻ (Mục~\ref{sec:quanhe}). Từ đặc điểm đó, nhóm
   \caption{Các thuật toán được chọn và lý do}
   \label{tab:chonthuattoan}
   \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} X}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Thuật toán} & \textbf{Lý do lựa chọn với dữ liệu của nhóm} \\
     \midrule
     Logistic Regression & Mô hình tuyến tính, nhanh, diễn giải được qua trọng số; làm mốc để biết bài toán có cần mô hình phi tuyến không. Cần điều chuẩn vì nhiều đặc trưng tương quan. \\
     Random Forest & Phù hợp đặc trưng nhị phân nhiều chiều, tự nắm bắt tương tác giữa các bit, không cần chuẩn hóa; là phương pháp chính của Ran \textit{et al.} \cite{ran2022}. \\
     XGBoost & Boosting trên cây, thường cho độ chính xác cao trên dữ liệu bảng; có điều chuẩn trong hàm mục tiêu, huấn luyện nhanh nhờ thuật toán histogram. \\
-    SVM nhân RBF & Biên phi tuyến, mạnh với dữ liệu nhiều chiều; dùng làm đối chứng, chỉ chạy trên một fold vì thời gian huấn luyện tăng xấp xỉ bậc hai theo số mẫu. \\
+    SVM nhân RBF & Biên phi tuyến, mạnh với dữ liệu nhiều chiều; dùng làm đối chứng, chỉ chạy trên một fold vì chi phí huấn luyện tăng xấp xỉ bậc hai theo số mẫu. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -2171,20 +2170,25 @@ dùng làm chỉ số phụ, Precision cho biết tỷ lệ cảnh báo đúng.
 \section{Môi trường thực nghiệm}
 \label{sec:moitruong}
 
-Các notebook chạy trên CPU 2 nhân (Intel Xeon 2,1~GHz), RAM 8~GB, không dùng GPU.
-Phần mềm: Python 3.13; NumPy 2.5; Pandas 3.0; Scikit-learn 1.9; XGBoost 3.4;
-RDKit 2026.09; Matplotlib 3.11; Seaborn 0.13. Mọi bước ngẫu nhiên dùng
-\texttt{random\_state = 42}. Thời gian chạy lần đầu: notebook 01 khoảng 2 phút,
-notebook 02 khoảng 45 phút, notebook 03 khoảng 2,5--3 giờ; các
-bước tốn thời gian được lưu vào \texttt{results/cache/} nên các lần chạy sau
-nhanh hơn nhiều. Hướng dẫn chạy lại được trình bày trong tệp \texttt{README.md}
-kèm theo bài nộp.
+Toàn bộ thực nghiệm được cài đặt bằng Python. Thư viện sử dụng: Scikit-learn
+\cite{pedregosa2011} cho các mô hình truyền thống, quy trình \texttt{Pipeline},
+kiểm định chéo và các chỉ số đánh giá; XGBoost \cite{chen2016} cho mô hình tăng
+cường gradient; RDKit \cite{rdkit} để đọc, chuẩn hóa cấu trúc phân tử và sinh
+vân tay Morgan, MACCS; NumPy và Pandas để xử lý dữ liệu; Matplotlib và Seaborn
+để vẽ hình.
+
+Mọi bước có yếu tố ngẫu nhiên -- chia tập, lấy mẫu âm, khởi tạo mô hình, lấy mẫu
+trong kiểm định chéo và tìm siêu tham số -- đều cố định \texttt{random\_state = 42}
+để kết quả lặp lại được. Các phép so sánh giữa những mô hình khác nhau đều dùng
+chung một bộ dữ liệu, một cách chia và một bộ chỉ số, nên chênh lệch quan sát
+được phản ánh khác biệt giữa các thuật toán chứ không phải khác biệt về cách
+thiết lập thí nghiệm.
 
 \section{Kết quả của các mô hình ban đầu}
 \label{sec:ketqua}
 
-Các mô hình được cài đặt trong notebook \texttt{02\_HuanLuyen\_DanhGia.ipynb}
-theo quy trình ở Hình~\ref{fig:quytrinhhuanluyen}: mọi bước tiền xử lý nằm
+Các mô hình được cài đặt theo quy trình ở Hình~\ref{fig:quytrinhhuanluyen}:
+mọi bước tiền xử lý nằm
 trong \texttt{Pipeline}, kiểm định chéo phân tầng 5-fold (\texttt{random\_state = 42})
 trên 80.000 mẫu huấn luyện, sau đó huấn luyện lại trên toàn bộ tập huấn luyện và
 đánh giá đúng một lần trên 20.000 mẫu kiểm tra. Cấu hình ban đầu: Logistic
@@ -2195,25 +2199,25 @@ Regression $C=1$; Random Forest 300 cây, \texttt{max\_features = sqrt}; XGBoost
 \subsection{Kết quả kiểm định chéo 5-fold}
 \begin{table}[H]
   \centering
-  \caption{Kết quả kiểm định chéo 5-fold trên tập huấn luyện (trung bình $\pm$ độ lệch chuẩn)}
+  \caption{Kết quả kiểm định chéo 5-fold}
   \label{tab:cv5}
   \footnotesize\setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lcccccr}
+  \begin{tabular}{lccccc}
     \toprule
-    \textbf{Mô hình} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Recall} & \textbf{Precision} & \textbf{Accuracy} & \textbf{Fit (s/fold)} \\
+    \textbf{Mô hình} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Recall} & \textbf{Precision} & \textbf{Accuracy} \\
     \midrule
-    Dummy (cơ sở) & 0,500 $\pm$ 0,000 & 0,000 & 0,000 & 0,000 & 0,500 & 0,0 \\
-    Logistic Regression (cơ sở) & 0,807 $\pm$ 0,003 & 0,739 $\pm$ 0,003 & 0,756 & 0,722 & 0,732 & 22,9 \\
-    Random Forest & 0,858 $\pm$ 0,002 & 0,783 $\pm$ 0,003 & 0,809 & 0,759 & 0,776 & 75,6 \\
-    XGBoost & 0,847 $\pm$ 0,002 & 0,773 $\pm$ 0,002 & 0,799 & 0,748 & 0,765 & 45,4 \\
+    Dummy (cơ sở) & 0,500 $\pm$ 0,000 & 0,000 & 0,000 & 0,000 & 0,500 \\
+    Logistic Regression (cơ sở) & 0,807 $\pm$ 0,003 & 0,739 $\pm$ 0,003 & 0,756 & 0,722 & 0,732 \\
+    Random Forest & 0,858 $\pm$ 0,002 & 0,783 $\pm$ 0,003 & 0,809 & 0,759 & 0,776 \\
+    XGBoost & 0,847 $\pm$ 0,002 & 0,773 $\pm$ 0,002 & 0,799 & 0,748 & 0,765 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\textwidth]{fig09_cv_so_sanh.png}
-  \caption{So sánh các mô hình bằng kiểm định chéo 5-fold (thanh lỗi: độ lệch chuẩn qua 5 fold)}
+  \includegraphics[width=0.78\textwidth]{fig09_cv_so_sanh.png}
+  \caption{So sánh các mô hình qua kiểm định chéo 5-fold}
   \label{fig:cv5}
 \end{figure}
 
@@ -2224,41 +2228,39 @@ Regression $C=1$; Random Forest 300 cây, \texttt{max\_features = sqrt}; XGBoost
         là mốc ``không học gì''.
   \item Random Forest tốt nhất ở mọi chỉ số (ROC-AUC 0,858, F1 0,783),
         hơn XGBoost cấu hình mặc định khoảng 0,011 ROC-AUC và hơn Logistic
-        Regression 0,051. Khoảng cách giữa RF và XGBoost lớn gấp khoảng 5 lần độ
-        lệch chuẩn giữa các fold, nên chênh lệch là ổn định, không do may rủi
-        của cách chia.
-  \item Độ lệch chuẩn qua 5 fold rất nhỏ (0,002--0,003), cho thấy với 16.000 mẫu
-        kiểm định mỗi fold, ước lượng hiệu năng đã ổn định.
+        Regression 0,051. Độ lệch chuẩn qua 5 fold chỉ 0,002--0,003 nên chênh
+        lệch giữa RF và XGBoost là ổn định, không do may rủi của cách chia.
   \item Mô hình tuyến tính kém hơn rõ rệt mô hình cây, khớp với nhận xét ở
         Mục~\ref{sec:quanhe}: tín hiệu nằm ở tổ hợp nhiều bit, cần mô
         hình phi tuyến.
 \end{itemize}
 
 \subsection{SVM nhân RBF trên fold 1}
-Huấn luyện SVM trên 64.000 mẫu của một fold mất vài giờ (độ phức tạp xấp xỉ bậc
-hai theo số mẫu), nên SVM được huấn luyện trên 20.000 mẫu lấy phân tầng từ phần
+Chi phí huấn luyện SVM tăng xấp xỉ bậc hai theo số mẫu nên không khả thi trên
+toàn bộ một fold; SVM được huấn luyện trên 20.000 mẫu lấy phân tầng từ phần
 huấn luyện của fold 1 và đánh giá trên toàn bộ phần kiểm định của fold 1
 (16.000 mẫu), cùng phần kiểm định với các mô hình khác (Bảng~\ref{tab:svm}).
 
 \begin{table}[H]
   \centering
-  \caption{So sánh trên fold 1 (cùng 16.000 mẫu kiểm định)}
+  \caption{So sánh các mô hình trên fold 1}
   \label{tab:svm}
   \small
-  \begin{tabular}{lccccrr}
+  \begin{tabular}{lccccc}
     \toprule
-    \textbf{Mô hình} & \textbf{Số mẫu học} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Recall} & \textbf{AUC train} & \textbf{Fit (s)} \\
+    \textbf{Mô hình} & \textbf{Số mẫu học} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Recall} & \textbf{AUC train} \\
     \midrule
-    Logistic Regression & 64.000 & 0,807 & 0,737 & 0,755 & 0,837 & 23,8 \\
-    Random Forest & 64.000 & 0,860 & 0,785 & 0,810 & 1,000 & 86,3 \\
-    XGBoost & 64.000 & 0,848 & 0,773 & 0,800 & 0,928 & 45,1 \\
-    SVM (RBF, $C=1$) & 20.000 & 0,804 & 0,738 & 0,767 & 0,969 & 462,9 \\
+    Logistic Regression & 64.000 & 0,807 & 0,737 & 0,755 & 0,837 \\
+    Random Forest & 64.000 & 0,860 & 0,785 & 0,810 & 1,000 \\
+    XGBoost & 64.000 & 0,848 & 0,773 & 0,800 & 0,928 \\
+    SVM (RBF, $C=1$) & 20.000 & 0,804 & 0,738 & 0,767 & 0,969 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\textit{Nhận xét:} SVM học trên 20.000 mẫu mất 463 giây, lâu gấp 5 lần Random
-Forest học trên 64.000 mẫu, nhưng chỉ đạt ROC-AUC 0,804, tương đương Logistic
+\textit{Nhận xét:} Dù chỉ học trên 20.000 mẫu, SVM vẫn tốn chi phí huấn luyện
+lớn hơn hẳn Random Forest học trên 64.000 mẫu, mà chỉ đạt ROC-AUC 0,804,
+tương đương Logistic
 Regression và kém Random Forest 0,056. SVM giữ lại 16.739 vectơ hỗ trợ (84\% số
 mẫu học), nghĩa là biên phân tách rất phức tạp. Với dữ liệu lớn và đặc trưng nhị
 phân thưa như bài toán này, SVM nhân RBF không phù hợp về chi phí, nên nhóm không
@@ -2267,7 +2269,7 @@ phân thưa như bài toán này, SVM nhân RBF không phù hợp về chi phí,
 \subsection{Đánh giá trên tập kiểm tra}
 \begin{table}[H]
   \centering
-  \caption{Kết quả trên tập kiểm tra giữ lại (20.000 cặp, huấn luyện trên toàn bộ 80.000 mẫu)}
+  \caption{Kết quả trên tập kiểm tra giữ lại}
   \label{tab:test2}
   \small
   \begin{tabular}{lccccc}
@@ -2285,8 +2287,8 @@ phân thưa như bài toán này, SVM nhân RBF không phù hợp về chi phí,
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{fig10_roc_nham_lan.png}
-  \caption{Đường ROC và ma trận nhầm lẫn trên tập kiểm tra (ngưỡng 0,5)}
+  \includegraphics[width=0.88\textwidth]{fig10_roc_nham_lan.png}
+  \caption{Đường ROC và ma trận nhầm lẫn trên tập kiểm tra}
   \label{fig:rocnhamlan}
 \end{figure}
 
@@ -2296,25 +2298,24 @@ phân thưa như bài toán này, SVM nhân RBF không phù hợp về chi phí,
         LR $>$ Dummy) và các giá trị chỉ chênh 0,005--0,007 so với kiểm định
         chéo, nên kết quả kiểm định chéo đáng tin cậy.
   \item Đường ROC của RF và XGBoost gần như trùng nhau, cùng nằm trên LR ở mọi
-        ngưỡng. Khi chỉ chấp nhận 10\% báo động sai (FPR $=0{,}1$), RF phát hiện
-        60\% số cặp có tương tác, XGBoost 55\%, LR 46\%.
-  \item Random Forest bỏ sót 1.779 cặp có tương tác (FN) và báo động sai 2.612
-        cặp (FP): mô hình nghiêng về phía dự đoán ``có tương tác'' (Recall 0,822
-        cao hơn Precision 0,759), phù hợp với ưu tiên không bỏ sót trong an
+        ngưỡng: khi chỉ chấp nhận 10\% báo động sai, RF phát hiện 60\% số cặp có
+        tương tác, XGBoost 55\%, LR 46\%. RF bỏ sót 1.779 cặp và báo động sai
+        2.612 cặp, tức nghiêng về phía dự đoán ``có tương tác'' (Recall 0,822
+        cao hơn Precision 0,759) -- phù hợp với ưu tiên không bỏ sót trong an
         toàn thuốc.
   \item So với mục tiêu ở Bảng~\ref{tab:muctieu}: RF và XGBoost đạt ROC-AUC
         $\geq 0{,}85$ và Recall $\geq 0{,}80$; F1 cao nhất 0,789 chưa đạt
         mục tiêu 0,80.
 \end{itemize}
 
-\section{Phân tích kết quả dự đoán và đặc trưng quan trọng}
+\section{Phân tích kết quả và hạn chế của mô hình ban đầu}
 \label{sec:phantichloi}
 
 
 \subsection{Quá khớp và chưa khớp}
 \begin{table}[H]
   \centering
-  \caption{ROC-AUC trên phần huấn luyện và phần kiểm định (trung bình 5 fold)}
+  \caption{ROC-AUC huấn luyện và kiểm định}
   \label{tab:gap}
   \small
   \begin{tabular}{lccc}
@@ -2342,14 +2343,14 @@ chỉ dùng để phân tích, không đưa vào mô hình.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{fig11_phan_tich_loi.png}
-  \caption{Tỷ lệ bỏ sót (FN/số cặp dương) và báo động sai (FP/số cặp âm) của Random Forest theo bậc và theo độ tương đồng cấu trúc}
+  \includegraphics[width=0.88\textwidth]{fig11_phan_tich_loi.png}
+  \caption{Tỷ lệ bỏ sót và báo động sai của Random Forest}
   \label{fig:phantichloi}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Lỗi của Random Forest theo bậc nhỏ hơn của hai thuốc (tập kiểm tra)}
+  \caption{Lỗi của Random Forest theo bậc của thuốc}
   \label{tab:loibac}
   \small
   \begin{tabular}{lrcccc}
@@ -2375,22 +2376,19 @@ chỉ dùng để phân tích, không đưa vào mô hình.
         lệch dự báo ở Mục~\ref{sec:chatluong}.
   \item Lỗi nhiều nhất ở nhóm bậc trung bình (201--500, tỷ lệ sai 32,8\%) vì
         đây là nhóm có hai lớp cân bằng nhất, mô hình không dựa được vào độ
-        phổ biến.
+        phổ biến. Các thuốc bị dự đoán sai nhiều nhất cũng đều là thuốc bậc cao,
+        xuất hiện nhiều ở cả mẫu dương lẫn mẫu âm.
   \item Theo độ tương đồng Tanimoto, hai thuốc càng giống nhau thì tỷ lệ báo
         động sai càng tăng (17\% $\rightarrow$ 47\%) và tỷ lệ bỏ sót càng giảm
         (26\% $\rightarrow$ 9\%): mô hình có xu hướng cho rằng hai thuốc cấu trúc
         giống nhau thì tương tác.
-  \item Các thuốc bị dự đoán sai nhiều nhất (trong các thuốc xuất hiện ở ít
-        nhất 30 cặp) là Celecoxib (40\% số cặp sai), Ponatinib (36,7\%), Dimethyl
-        sulfoxide (35,5\%), Benzocaine (32,3\%) -- đều là thuốc có bậc cao
-        (781--1.260), xuất hiện nhiều ở cả mẫu dương lẫn mẫu âm.
 \end{itemize}
 
 \subsection{Đặc trưng ảnh hưởng nhiều đến dự đoán}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{fig12_dac_trung_quan_trong.png}
-  \caption{Độ quan trọng đặc trưng của XGBoost (theo gain): 15 đặc trưng lớn nhất và tổng theo nhóm}
+  \includegraphics[width=0.88\textwidth]{fig12_dac_trung_quan_trong.png}
+  \caption{Độ quan trọng đặc trưng của XGBoost}
   \label{fig:dactrung}
 \end{figure}
 
@@ -2400,81 +2398,60 @@ chỉ dùng để phân tích, không đưa vào mô hình.
         mô tả chi tiết các mảnh cấu trúc nên mang nhiều thông tin hơn 166 khóa
         MACCS định sẵn.
   \item Độ quan trọng phân tán: 15 đặc trưng lớn nhất chỉ chiếm 3,4\% tổng, nghĩa
-        là mô hình dựa vào tổ hợp của rất nhiều bit, khớp với nhận xét mỗi bit
-        riêng lẻ chỉ liên quan yếu đến nhãn.
-  \item Các đặc trưng đứng đầu là mảnh vòng thơm (Morgan bit 726, \texttt{ccc}),
-        liên kết lưu huỳnh -- lưu huỳnh và lưu huỳnh -- oxy (MACCS 14, 40), nhóm
-        amin gắn vòng thơm (\texttt{CN(C)c}). Các bit Morgan bị băm vào 1.024 vị
-        trí nên một bit có thể ứng với nhiều mảnh khác nhau; mảnh ghi trong hình
-        là mảnh hay gặp nhất làm bật bit đó.
+        là mô hình dựa vào tổ hợp của rất nhiều bit. Các đặc trưng đứng đầu là
+        mảnh vòng thơm, liên kết lưu huỳnh và nhóm amin gắn vòng thơm; do Morgan
+        bị băm vào 1.024 vị trí nên mảnh ghi trong hình chỉ là mảnh hay gặp nhất
+        làm bật bit đó.
   \item Độ quan trọng không đối xứng: các bit của thuốc B chiếm 55,8\%, thuốc A
         chỉ 44,3\%, dù vai trò hai thuốc trong một cặp là như nhau. Mô hình phụ
         thuộc vào thứ tự ghép nối (A là thuốc có mã nhỏ hơn) -- một hạn chế của
         cách biểu diễn ban đầu, được phân tích ở Mục~\ref{sec:hanche2}.
 \end{itemize}
 
-\subsection{Giải thích vì sao mô hình này tốt hơn mô hình kia}
-\begin{itemize}
-  \item Random Forest $>$ Logistic Regression: LR chỉ cộng tuyến tính
-        ảnh hưởng của từng bit, trong khi tương tác thuốc phụ thuộc vào việc
-        đồng thời có những mảnh cấu trúc nhất định ở cả hai thuốc. Mỗi
-        đường đi từ gốc đến lá của cây là một tổ hợp điều kiện trên nhiều bit,
-        nên cây biểu diễn được các tương tác này.
-  \item Random Forest $>$ XGBoost (cấu hình ban đầu): với 2.382 đặc
-        trưng nhị phân thưa và nhiều nhiễu nhãn (mẫu âm là cặp chưa ghi
-        nhận), việc lấy trung bình nhiều cây sâu độc lập của RF bền vững hơn.
-        XGBoost với độ sâu 6 bị giới hạn mức tương tác giữa các bit mà mỗi cây
-        biểu diễn được, nên cần tinh chỉnh siêu tham số (Mục~\ref{sec:caitien}).
-  \item SVM kém và chậm: khoảng cách Euclid trên vectơ nhị phân thưa
-        2.382 chiều ít ý nghĩa với nhân RBF; lại chỉ học được 20.000 mẫu.
-\end{itemize}
+Từ các phân tích trên có thể giải thích thứ hạng giữa các mô hình. Random Forest
+vượt Logistic Regression vì mô hình tuyến tính chỉ cộng độc lập ảnh hưởng của
+từng bit, trong khi tương tác thuốc phụ thuộc vào việc đồng thời có những mảnh
+cấu trúc nhất định ở cả hai thuốc -- quan hệ mà mỗi đường đi từ gốc đến lá của
+cây biểu diễn được. Random Forest cũng vượt XGBoost ở cấu hình mặc định vì với
+đặc trưng nhị phân thưa và nhiễu nhãn, việc lấy trung bình nhiều cây sâu độc lập
+bền vững hơn, còn XGBoost bị giới hạn ở độ sâu 6 nên cần tinh chỉnh siêu tham số
+(Mục~\ref{sec:caitien}). SVM vừa kém vừa tốn kém vì khoảng cách Euclid trên
+vectơ nhị phân thưa 2.382 chiều ít ý nghĩa với nhân RBF.
 
-\section{Phân tích hạn chế và đề xuất giải pháp}
+\subsection{Hạn chế của mô hình ban đầu và giải pháp đề xuất}
 \label{sec:hanche2}
-
-Các thí nghiệm từ mục này trở đi nằm trong notebook
-\texttt{03\_ToiUu\_CaiTien.ipynb}. Trước khi cải tiến, cần xác định mô hình ban
-đầu yếu ở đâu và đưa ra bằng chứng định lượng cho từng hạn chế.
-
-\subsection{Phân tích hạn chế của mô hình ban đầu}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig13_duong_cong_hoc.png}
-  \caption{Đường cong học tập của XGBoost và Random Forest (cấu hình ban đầu, kiểm định chéo 3-fold)}
+  \includegraphics[width=0.82\textwidth]{fig13_duong_cong_hoc.png}
+  \caption{Đường cong học tập của XGBoost và Random Forest}
   \label{fig:duongconghoc}
 \end{figure}
 
-\textit{Nhận xét} (Hình~\ref{fig:duongconghoc}): Random Forest luôn đạt ROC-AUC
-huấn luyện bằng 1,000, còn ROC-AUC kiểm định tăng từ 0,757 (8.000 mẫu) lên 0,852
-(53.333 mẫu); XGBoost tăng từ 0,756 lên 0,843 trong khi điểm huấn luyện giảm dần
-từ 0,997 xuống 0,935. Khoảng cách huấn luyện -- kiểm định lớn (0,09--0,15) và
-đường kiểm định chưa đi ngang ở cuối: mô hình đang ở chế độ phương sai cao,
-sẽ có lợi khi có thêm dữ liệu hoặc khi được điều chuẩn tốt hơn.
+\textit{Nhận xét} (Hình~\ref{fig:duongconghoc}): ROC-AUC kiểm định của Random
+Forest tăng từ 0,757 lên 0,852 khi số mẫu tăng, của XGBoost từ 0,756 lên 0,843.
+Khoảng cách huấn luyện -- kiểm định lớn (0,09--0,15) và đường kiểm định chưa đi
+ngang ở cuối: mô hình đang ở chế độ phương sai cao, sẽ có lợi khi có thêm dữ liệu
+hoặc khi được điều chuẩn tốt hơn.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.82\textwidth]{fig14_thu_tu_cap.png}
-  \caption{Xác suất dự đoán của mô hình ban đầu khi đổi thứ tự hai thuốc trong cặp (tập kiểm tra)}
+  \includegraphics[width=0.72\textwidth]{fig14_thu_tu_cap.png}
+  \caption{Ảnh hưởng của thứ tự hai thuốc trong cặp}
   \label{fig:thutucap}
 \end{figure}
 
-\textit{Nhận xét} (Hình~\ref{fig:thutucap}): cặp $(A,B)$ và $(B,A)$ là cùng một cặp
-thuốc nhưng mô hình ban đầu cho hai xác suất khác nhau: trung bình lệch 0,120 (RF)
-và 0,134 (XGBoost); 22,7\% (RF) và 21,8\% (XGBoost) số cặp bị đổi nhãn dự
-đoán khi đổi chỗ. ROC-AUC của RF giảm từ 0,865 xuống 0,796 khi đưa vào thứ tự
-ngược. Lý do: thuốc $A$ luôn là thuốc có mã DrugBank nhỏ hơn, tức thường là thuốc
-cũ hơn; mã thuốc tương quan âm với số tương tác (Spearman $\rho=-0{,}37$), nên vị
-trí trong vectơ vô tình mang thông tin về độ phổ biến của thuốc.
+\textit{Nhận xét} (Hình~\ref{fig:thutucap}): cặp $(A,B)$ và $(B,A)$ là cùng một
+cặp thuốc nhưng mô hình ban đầu cho hai xác suất khác nhau, với 22,7\% (RF) và
+21,8\% (XGBoost) số cặp bị đổi nhãn dự đoán khi đổi chỗ; ROC-AUC của RF giảm từ
+0,865 xuống 0,796 khi đưa vào thứ tự ngược. Lý do: thuốc $A$ luôn là thuốc có mã
+DrugBank nhỏ hơn, mà mã thuốc tương quan âm với số tương tác (Spearman
+$\rho=-0{,}37$), nên vị trí trong vectơ vô tình mang thông tin về độ phổ biến.
 
-Ngoài ra, khi đánh giá trên thuốc mới (huấn luyện trên 63.756 cặp chỉ gồm thuốc
-đã biết), ROC-AUC của RF giảm từ 0,858 xuống 0,799 khi cặp có một thuốc mới (S1)
-và 0,720 khi cả hai thuốc đều mới (S2); XGBoost giảm còn 0,774 và 0,680. Cùng với
-phân tích lỗi ở Mục~\ref{sec:phantichloi} (lỗi phụ thuộc mạnh vào bậc của thuốc),
-có thể kết luận mô hình ban đầu dựa một phần vào ``độ phổ biến'' của thuốc thay
-vì quan hệ cấu trúc giữa hai thuốc.
-
-\subsection{Đề xuất giải pháp}
+Hiệu năng cũng giảm mạnh khi gặp thuốc chưa xuất hiện khi huấn luyện
+(Mục~\ref{sec:tongquat}). Cùng với phân tích lỗi theo bậc ở trên, có thể kết
+luận mô hình ban đầu dựa một phần vào độ phổ biến của thuốc thay vì quan hệ cấu
+trúc giữa hai thuốc.
 
 \begin{table}[H]
   \centering
@@ -2495,7 +2472,7 @@ vì quan hệ cấu trúc giữa hai thuốc.
       Random Search trên kiểm định chéo: độ sâu, số cây, tốc độ học, điều chuẩn L2, tỷ lệ lấy mẫu &
       Đánh đổi độ chệch -- phương sai; điều chuẩn hạn chế quá khớp \\
     H4. Mỗi mô hình đơn lẻ có phương sai riêng &
-      Thuật toán mới Extra Trees; tổ hợp Soft Voting RF + XGBoost &
+      Mở rộng sang Extra Trees; tổ hợp Soft Voting RF + XGBoost &
       Ngẫu nhiên hóa và kết hợp mô hình có lỗi khác nhau làm giảm phương sai \\
     H5. Lỗi tập trung theo bậc thuốc; giảm mạnh với thuốc mới &
       Thí nghiệm lấy mẫu âm cân bằng theo bậc để đo phần hiệu năng đến từ độ phổ biến &
@@ -2504,7 +2481,7 @@ vì quan hệ cấu trúc giữa hai thuốc.
   \end{tabularx}
 \end{table}
 
-\section{Cải tiến đặc trưng, tối ưu siêu tham số và thuật toán mới}
+\section{Cải tiến và mở rộng mô hình}
 \label{sec:caitien}
 
 \subsection{Cải tiến đặc trưng}
@@ -2513,7 +2490,7 @@ Mỗi cách biểu diễn được đánh giá với siêu tham số mặc đị
 
 \begin{table}[H]
   \centering
-  \caption{ROC-AUC kiểm định chéo 5-fold theo cách biểu diễn cặp thuốc (siêu tham số mặc định)}
+  \caption{ROC-AUC theo cách biểu diễn cặp thuốc}
   \label{tab:caitiendactrung}
   \small
   \begin{tabular}{lcccc}
@@ -2532,28 +2509,24 @@ Mỗi cách biểu diễn được đánh giá với siêu tham số mặc đị
 \textit{Nhận xét} (Bảng~\ref{tab:caitiendactrung}):
 \begin{itemize}
   \item Dự đoán hai chiều không hiệu quả với cả ba mô hình (giảm
-        0,004--0,023). Mô hình được huấn luyện với thuốc có mã nhỏ luôn ở vị trí
-        $A$, nên vectơ đổi chỗ là dữ liệu ``lạ'' với nó; lấy trung bình với một dự
-        đoán kém hơn làm giảm chất lượng. Muốn đối xứng thật sự cần huấn luyện trên
-        cả hai thứ tự (nhân đôi dữ liệu), nhưng với Random Forest cách này cần hơn
-        6~GB RAM, vượt khả năng máy của nhóm.
-  \item Biểu diễn đối xứng có lợi cho XGBoost (0,847 $\rightarrow$ 0,853,
-        +0,006, gấp khoảng 3 lần độ lệch chuẩn) nhưng bất lợi cho RF
-        (0,858 $\rightarrow$ 0,851). Với XGBoost độ sâu 6, mỗi cây chỉ biểu diễn
-        được ít tương tác; biểu diễn tổng gộp thông tin ``mảnh cấu trúc có ở một
-        hay cả hai thuốc'' (giá trị 0/1/2) vào một đặc trưng nên dễ khai thác hơn.
-        RF dùng cây sâu tối đa, khai thác được cả thông tin vị trí (gồm cả độ phổ
-        biến ngầm theo mã thuốc ở trên), nên mất thông tin này thì giảm điểm.
-  \item Morgan dạng đếm + đặc trưng hóa lý tăng thêm cho LR (+0,010) và
-        XGBoost (+0,0003), giảm cho RF. Biểu diễn tốt nhất của XGBoost là
-        ``đối xứng + đếm + hóa lý'', của RF vẫn là ghép nối; các mô hình được tối
-        ưu tiếp trên biểu diễn tốt nhất của chính nó.
+        0,004--0,023): mô hình được huấn luyện với thuốc có mã nhỏ luôn ở vị trí
+        $A$, nên vectơ đổi chỗ là dữ liệu lạ với nó. Muốn đối xứng thật sự cần
+        huấn luyện trên cả hai thứ tự, nhưng với Random Forest cách này vượt quá
+        bộ nhớ khả dụng.
+  \item Biểu diễn đối xứng có lợi cho XGBoost (0,847 $\rightarrow$ 0,853) nhưng
+        bất lợi cho RF (0,858 $\rightarrow$ 0,851). Với XGBoost độ sâu 6, biểu
+        diễn tổng gộp thông tin ``mảnh cấu trúc có ở một hay cả hai thuốc'' vào
+        một đặc trưng nên dễ khai thác hơn; RF dùng cây sâu tối đa, khai thác
+        được cả thông tin vị trí nên mất thông tin này thì giảm điểm.
+  \item Thêm Morgan dạng đếm và đặc trưng hóa lý có lợi cho LR (+0,010) và
+        XGBoost, giảm cho RF. Mỗi mô hình được tối ưu tiếp trên biểu diễn tốt
+        nhất của chính nó: XGBoost dùng đối xứng + đếm + hóa lý, RF dùng ghép nối.
 \end{itemize}
 
 \subsection{Tối ưu hóa siêu tham số}
 Mỗi mô hình được tối ưu bằng Random Search (\texttt{ParameterSampler},
 \texttt{random\_state = 42}) với kiểm định chéo phân tầng 3-fold. Do giới hạn
-thời gian trên CPU 2 nhân, việc tìm kiếm chạy trên 30.000 mẫu lấy phân tầng từ
+tài nguyên tính toán, việc tìm kiếm chạy trên 30.000 mẫu lấy phân tầng từ
 tập huấn luyện; cấu hình tốt nhất sau đó được đánh giá lại bằng kiểm định chéo
 5-fold trên toàn bộ 80.000 mẫu. Tập kiểm tra không tham gia vào việc chọn siêu
 tham số. Không gian tìm kiếm và kết quả ở Bảng~\ref{tab:sieuthamso}.
@@ -2567,7 +2540,7 @@ tham số. Không gian tìm kiếm và kết quả ở Bảng~\ref{tab:sieuthams
     \toprule
     \textbf{Siêu tham số} & \textbf{Không gian tìm kiếm} & \textbf{Giá trị tối ưu} \\
     \midrule
-    \multicolumn{3}{l}{\textit{XGBoost (biểu diễn đối xứng + đếm + hóa lý), 10 cấu hình $\times$ 3 fold, 527 giây}} \\
+    \multicolumn{3}{l}{\textit{XGBoost (biểu diễn đối xứng + đếm + hóa lý), 10 cấu hình $\times$ 3 fold}} \\
     \texttt{n\_estimators} & số nguyên 300--900 & 608 \\
     \texttt{max\_depth} & \{4, 6, 8, 10\} & 10 \\
     \texttt{learning\_rate} & log-đều 0,02--0,2 & 0,147 \\
@@ -2576,7 +2549,7 @@ tham số. Không gian tìm kiếm và kết quả ở Bảng~\ref{tab:sieuthams
     \texttt{min\_child\_weight} & \{1, 3, 5\} & 5 \\
     \texttt{reg\_lambda} & log-đều 0,5--10 & 9,14 \\
     \midrule
-    \multicolumn{3}{l}{\textit{Random Forest (biểu diễn ghép nối), 6 cấu hình $\times$ 3 fold, 1.221 giây}} \\
+    \multicolumn{3}{l}{\textit{Random Forest (biểu diễn ghép nối), 6 cấu hình $\times$ 3 fold}} \\
     \texttt{n\_estimators} & \{300, 500\} & 500 \\
     \texttt{max\_features} & \{sqrt, 0,05, 0,1\} & 0,1 \\
     \texttt{min\_samples\_leaf} & \{1, 2, 4\} & 1 \\
@@ -2585,28 +2558,25 @@ tham số. Không gian tìm kiếm và kết quả ở Bảng~\ref{tab:sieuthams
   \end{tabularx}
 \end{table}
 
-Trên tập con 30.000 mẫu (3-fold), ROC-AUC của XGBoost tăng từ 0,821 (mặc định)
-lên 0,833; của RF tăng từ 0,805 lên 0,809. Ba cấu hình XGBoost tốt nhất đều có
-cây sâu (8--10), điều chuẩn L2 mạnh (\texttt{reg\_lambda} $\approx 7$--$9$) và chỉ
-dùng khoảng 1/3 số đặc trưng cho mỗi cây; các cấu hình nông (độ sâu 4--6) cho kết
-quả kém nhất (0,780--0,821).
+Trên tập con 30.000 mẫu (3-fold), ROC-AUC của XGBoost tăng từ 0,821 lên 0,833,
+của RF tăng từ 0,805 lên 0,809. Ba cấu hình XGBoost tốt nhất đều có cây sâu
+(8--10), điều chuẩn L2 mạnh và chỉ dùng khoảng 1/3 số đặc trưng cho mỗi cây.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.7\textwidth]{fig15_duong_cong_kiem_dinh.png}
-  \caption{Đường cong kiểm định theo độ sâu cây của XGBoost (các siêu tham số khác giữ ở giá trị tối ưu)}
+  \includegraphics[width=0.6\textwidth]{fig15_duong_cong_kiem_dinh.png}
+  \caption{Đường cong kiểm định theo độ sâu cây của XGBoost}
   \label{fig:duongcongkiemdinh}
 \end{figure}
 
-\textit{Nhận xét} (Hình~\ref{fig:duongcongkiemdinh}): ROC-AUC kiểm định tăng nhanh
-khi độ sâu tăng từ 2 (0,767) đến 6 (0,827), sau đó tăng chậm (0,831 ở độ sâu 8,
-0,833 ở độ sâu 10), trong khi ROC-AUC huấn luyện chạm 1,0 từ độ sâu 8. Như vậy
-tương tác thuốc cần các tổ hợp nhiều mảnh cấu trúc (cây sâu), và điều chuẩn L2
-mạnh cùng việc lấy mẫu đặc trưng giữ cho mô hình không bị quá khớp dù điểm huấn
-luyện rất cao. Độ sâu tối ưu nằm ở biên không gian tìm kiếm, nên vẫn có thể thử
-độ sâu lớn hơn ở các nghiên cứu sau.
+\textit{Nhận xét} (Hình~\ref{fig:duongcongkiemdinh}): ROC-AUC kiểm định tăng
+nhanh khi độ sâu tăng từ 2 (0,767) đến 6 (0,827), sau đó tăng chậm (0,833 ở độ
+sâu 10), trong khi ROC-AUC huấn luyện chạm 1,0 từ độ sâu 8. Như vậy tương tác
+thuốc cần các tổ hợp nhiều mảnh cấu trúc, và điều chuẩn L2 mạnh cùng việc lấy
+mẫu đặc trưng giữ cho mô hình không quá khớp. Độ sâu tối ưu nằm ở biên không
+gian tìm kiếm nên vẫn có thể thử độ sâu lớn hơn.
 
-\subsection{Thử nghiệm thuật toán mới và phương pháp tổ hợp}
+\subsection{Mở rộng sang Extra Trees và phương pháp tổ hợp}
 \begin{itemize}
   \item Extra Trees (300 cây, \texttt{max\_features = sqrt}, biểu diễn ghép
         nối): ngưỡng chia chọn ngẫu nhiên giúp các cây khác nhau hơn rừng ngẫu nhiên.
@@ -2618,41 +2588,43 @@ luyện rất cao. Độ sâu tối ưu nằm ở biên không gian tìm kiếm,
 Kết quả của hai phương pháp này được đưa vào bảng so sánh chung ở
 Mục~\ref{sec:sosanh}.
 
-\section{So sánh đối sánh công bằng giữa các thuật toán}
+\section{Đối sánh và khả năng tổng quát hóa}
 \label{sec:sosanh}
+
+\subsection{Đối sánh công bằng giữa các phương án}
 
 \begin{table}[H]
   \centering
-  \caption{So sánh trước -- sau cải tiến (kiểm định chéo 5-fold trên cùng 80.000 mẫu, cùng cách chia)}
+  \caption{So sánh trước và sau cải tiến}
   \label{tab:ablation}
   \footnotesize\setlength{\tabcolsep}{4pt}
-  \begin{tabular}{llccccr}
+  \begin{tabular}{llcccc}
     \toprule
-    & \textbf{Cấu hình} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Recall} & \textbf{AUC train} & \textbf{Fit (s)} \\
+    & \textbf{Cấu hình} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Recall} & \textbf{AUC train} \\
     \midrule
     \multirow{4}{*}{XGBoost}
-      & Ban đầu (ghép nối, mặc định) & 0,847 $\pm$ 0,002 & 0,773 & 0,799 & 0,928 & 45 \\
-      & + biểu diễn đối xứng & 0,853 $\pm$ 0,003 & 0,776 & 0,796 & 0,939 & 24 \\
-      & + Morgan đếm, hóa lý & 0,854 $\pm$ 0,002 & 0,779 & 0,803 & 0,935 & 33 \\
-      & + tối ưu siêu tham số & 0,881 $\pm$ 0,001 & 0,805 & 0,824 & 0,998 & 59 \\
+      & Ban đầu (ghép nối, mặc định) & 0,847 $\pm$ 0,002 & 0,773 & 0,799 & 0,928 \\
+      & + biểu diễn đối xứng & 0,853 $\pm$ 0,003 & 0,776 & 0,796 & 0,939 \\
+      & + Morgan đếm, hóa lý & 0,854 $\pm$ 0,002 & 0,779 & 0,803 & 0,935 \\
+      & + tối ưu siêu tham số & 0,881 $\pm$ 0,001 & 0,805 & 0,824 & 0,998 \\
     \midrule
     \multirow{2}{*}{Random Forest}
-      & Ban đầu (ghép nối, mặc định) & 0,858 $\pm$ 0,002 & 0,783 & 0,809 & 1,000 & 76 \\
-      & + tối ưu siêu tham số & 0,859 $\pm$ 0,002 & 0,786 & 0,815 & 1,000 & 477 \\
+      & Ban đầu (ghép nối, mặc định) & 0,858 $\pm$ 0,002 & 0,783 & 0,809 & 1,000 \\
+      & + tối ưu siêu tham số & 0,859 $\pm$ 0,002 & 0,786 & 0,815 & 1,000 \\
     \midrule
-    Mới & Extra Trees (ghép nối) & 0,863 $\pm$ 0,002 & 0,790 & 0,817 & 1,000 & 137 \\
-    Tổ hợp & Voting RF + XGBoost tối ưu & 0,885 $\pm$ 0,002 & 0,810 & 0,833 & -- & 537 \\
+    Mở rộng & Extra Trees (ghép nối) & 0,863 $\pm$ 0,002 & 0,790 & 0,817 & 1,000 \\
+    Tổ hợp & Voting RF + XGBoost tối ưu & 0,885 $\pm$ 0,002 & 0,810 & 0,833 & -- \\
     \midrule
-    Cơ sở & Logistic Regression (ghép nối) & 0,807 $\pm$ 0,003 & 0,739 & 0,756 & 0,837 & 23 \\
-          & Dummy & 0,500 & 0,000 & 0,000 & 0,500 & 0 \\
+    Cơ sở & Logistic Regression (ghép nối) & 0,807 $\pm$ 0,003 & 0,739 & 0,756 & 0,837 \\
+          & Dummy & 0,500 & 0,000 & 0,000 & 0,500 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{fig16_ablation.png}
-  \caption{Đóng góp của từng thay đổi (trái) và kết quả của Logistic Regression, Extra Trees, Soft Voting (phải); thanh lỗi là độ lệch chuẩn qua 5 fold}
+  \includegraphics[width=0.88\textwidth]{fig16_ablation.png}
+  \caption{Đóng góp của từng thay đổi và của các mô hình mới}
   \label{fig:ablation}
 \end{figure}
 
@@ -2662,22 +2634,17 @@ Mục~\ref{sec:sosanh}.
         (0,854 $\rightarrow$ 0,881) và +0,026 F1, lớn hơn 10 lần độ lệch chuẩn
         giữa các fold. Thay đổi biểu diễn đóng góp +0,006. Tổng cộng XGBoost tăng từ
         0,847 lên 0,881 và vượt Random Forest.
-  \item Random Forest gần như không cải thiện khi tối ưu (+0,001) dù thời
-        gian huấn luyện tăng hơn 6 lần (500 cây, xét 10\% đặc trưng mỗi nút). Cây của
-        RF đã phát triển hết độ sâu nên điểm huấn luyện luôn bằng 1; các siêu tham số
-        thử nghiệm không làm thay đổi bản chất này.
-  \item Extra Trees (thuật toán mới) tốt hơn RF 0,005 và nhanh hơn RF đã
-        tối ưu 3,5 lần.
+  \item Random Forest gần như không cải thiện khi tối ưu (+0,001): cây của RF
+        đã phát triển hết độ sâu nên các siêu tham số thử nghiệm không thay đổi
+        bản chất mô hình. Extra Trees tốt hơn Random Forest 0,005 và nhẹ hơn hẳn
+        về chi phí huấn luyện.
   \item Soft Voting cho kết quả tốt nhất (ROC-AUC 0,885, F1 0,810, Recall
-        0,833) và ổn định nhất (độ lệch chuẩn F1 0,001). RF (bagging, cây sâu) và
-        XGBoost (boosting, có điều chuẩn) mắc lỗi khác nhau, nên lấy trung bình xác
-        suất bù trừ được một phần lỗi của nhau.
-  \item Các cải tiến đều so sánh trên cùng dữ liệu, cùng 5 fold và cùng chỉ số; từng
-        dòng chỉ thay đổi một yếu tố so với dòng trên (ablation).
+        0,833) và ổn định nhất. RF (bagging, cây sâu) và XGBoost (boosting, có
+        điều chuẩn) mắc lỗi khác nhau nên lấy trung bình xác suất bù trừ được
+        một phần lỗi của nhau.
+  \item Các cải tiến đều so sánh trên cùng dữ liệu, cùng 5 fold và cùng chỉ số;
+        từng dòng chỉ thay đổi một yếu tố so với dòng trên.
 \end{itemize}
-
-\section{Khả năng tổng quát hóa và ảnh hưởng của cách lấy mẫu âm}
-\label{sec:tongquat}
 
 \subsection{Kết quả trên tập kiểm tra giữ lại}
 Các mô hình được huấn luyện lại trên toàn bộ 80.000 mẫu với cấu hình đã chọn, rồi
@@ -2685,7 +2652,7 @@ Các mô hình được huấn luyện lại trên toàn bộ 80.000 mẫu với
 
 \begin{table}[H]
   \centering
-  \caption{Kết quả trên tập kiểm tra giữ lại và so sánh với kiểm định chéo}
+  \caption{Kết quả trên tập kiểm tra so với kiểm định chéo}
   \label{tab:test3}
   \footnotesize\setlength{\tabcolsep}{4pt}
   \begin{tabular}{lcccccc}
@@ -2703,26 +2670,24 @@ Các mô hình được huấn luyện lại trên toàn bộ 80.000 mẫu với
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{fig17_tong_quat_hoa.png}
-  \caption{ROC-AUC kiểm định chéo và tập kiểm tra (trái); ROC-AUC trên thuốc mới S1, S2 (phải)}
+  \includegraphics[width=0.88\textwidth]{fig17_tong_quat_hoa.png}
+  \caption{ROC-AUC trên tập kiểm tra và trên thuốc mới}
   \label{fig:tongquat}
 \end{figure}
 
 \textit{Nhận xét} (Bảng~\ref{tab:test3}, Hình~\ref{fig:tongquat}):
 \begin{itemize}
-  \item Điểm trên tập kiểm tra cao hơn kiểm định chéo một chút (0,005--0,007) ở mọi
-        mô hình, vì mô hình cuối được học trên 80.000 mẫu thay vì 64.000 mẫu của mỗi
-        fold (đường cong học tập ở Hình~\ref{fig:duongconghoc} vẫn đang đi lên). Thứ
-        hạng các mô hình giữ nguyên, không có dấu hiệu chọn mô hình ``ăn may'' theo
-        kiểm định chéo.
-  \item Mô hình Voting ổn định qua các fold: ROC-AUC từ 0,884 đến 0,888, F1 từ
-        0,808 đến 0,812 (độ lệch chuẩn 0,002 và 0,001).
+  \item Điểm trên tập kiểm tra cao hơn kiểm định chéo một chút (0,005--0,007) ở
+        mọi mô hình, vì mô hình cuối được học trên 80.000 mẫu thay vì 64.000 mẫu
+        của mỗi fold. Thứ hạng giữ nguyên và mô hình Voting ổn định qua các fold
+        (ROC-AUC 0,884--0,888), nên không có dấu hiệu chọn mô hình ``ăn may''.
   \item Trên tập kiểm tra, Voting phát hiện 84,1\% số cặp có tương tác (Recall) với
         độ chính xác cảnh báo 79,2\%, đạt cả ba mục tiêu ở Bảng~\ref{tab:muctieu}:
         ROC-AUC 0,891 $\geq 0{,}85$, F1 0,816 $\geq 0{,}80$, Recall 0,841 $\geq 0{,}80$.
 \end{itemize}
 
 \subsection{Khả năng tổng quát hóa cho thuốc mới}
+\label{sec:tongquat}
 Khi huấn luyện chỉ trên các cặp gồm thuốc đã biết (63.756 cặp) và đánh giá trên cặp
 có thuốc mới, XGBoost tối ưu đạt ROC-AUC 0,803 (S1, một thuốc mới) và 0,709 (S2, hai
 thuốc mới), tốt hơn XGBoost ban đầu (0,774 và 0,680). Random Forest tối ưu đạt 0,796
@@ -2733,8 +2698,8 @@ $\geq 0{,}75$ với một thuốc mới đạt được; với hai thuốc mới
 \subsection{Ảnh hưởng của cách lấy mẫu âm theo bậc}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.68\textwidth]{fig18_lay_mau_am_theo_bac.png}
-  \caption{ROC-AUC (kiểm định chéo 3-fold, 100.000 cặp) của mô hình chỉ dùng bậc và XGBoost trên cấu trúc, với hai cách lấy mẫu âm}
+  \includegraphics[width=0.58\textwidth]{fig18_lay_mau_am_theo_bac.png}
+  \caption{Ảnh hưởng của cách lấy mẫu âm tới ROC-AUC}
   \label{fig:laymauam}
 \end{figure}
 
@@ -2742,17 +2707,12 @@ $\geq 0{,}75$ với một thuốc mới đạt được; với hai thuốc mới
 dùng bậc của hai thuốc (không có thông tin cấu trúc) đã đạt ROC-AUC 0,871, cao hơn
 XGBoost trên cấu trúc (0,848). Khi lấy lại mẫu âm sao cho mỗi thuốc xuất hiện trong
 mẫu âm với tần suất như trong mẫu dương, mô hình ``lối tắt'' chỉ còn 0,680, còn
-XGBoost giảm xuống 0,715 nhưng vượt mô hình lối tắt. Như vậy:
-\begin{itemize}
-  \item một phần đáng kể hiệu năng trong bảng kết quả đến từ độ phổ biến của thuốc
-        do cách lấy mẫu âm, không phải từ quan hệ cấu trúc giữa hai thuốc;
-  \item thông tin cấu trúc vẫn có giá trị thật (XGBoost $>$ mô hình lối tắt khi đã
-        loại thiên lệch), nhưng bài toán khó hơn nhiều so với con số 0,89;
-  \item kết quả của các nghiên cứu dùng mẫu âm ngẫu nhiên (kể cả Ran \textit{et al.})
-        nên được đọc với lưu ý này. Nhóm giữ cách lấy mẫu âm ban đầu cho bảng kết quả
-        chính để thống nhất với Bài kiểm tra 1 và các nghiên cứu trước, và báo cáo
-        thí nghiệm này như một giới hạn của bài toán.
-\end{itemize}
+XGBoost giảm xuống 0,715 nhưng vượt mô hình lối tắt. Như vậy một phần đáng kể hiệu
+năng trong bảng kết quả đến từ độ phổ biến của thuốc do cách lấy mẫu âm; thông tin
+cấu trúc vẫn có giá trị thật nhưng bài toán khó hơn nhiều so với con số 0,89. Kết
+quả của các nghiên cứu dùng mẫu âm ngẫu nhiên nên được đọc với lưu ý này. Nhóm giữ
+cách lấy mẫu âm ban đầu cho bảng kết quả chính để thống nhất với các nghiên cứu
+trước, và báo cáo thí nghiệm này như một giới hạn của bài toán.
 
 \section{Đánh giá và kết luận}
 \label{sec:chonmodel}
@@ -2765,11 +2725,9 @@ XGBoost giảm xuống 0,715 nhưng vượt mô hình lối tắt. Như vậy:
         (\texttt{reg\_lambda} $= 9{,}1$), \texttt{min\_child\_weight} $= 5$ và chỉ lấy
         1/3 số đặc trưng mỗi cây để không quá khớp (Hình~\ref{fig:duongcongkiemdinh}).
   \item Tối ưu RF không hiệu quả vì RF giảm phương sai bằng trung bình nhiều
-        cây chứ không bằng điều chuẩn từng cây; tăng số cây từ 300 lên 500 hay đổi số
-        đặc trưng mỗi nút chỉ thay đổi rất ít khi số cây đã đủ lớn.
-  \item Dự đoán hai chiều không hiệu quả vì mô hình chưa từng thấy thứ tự
-        ngược khi học; biểu diễn đối xứng chỉ có lợi cho mô hình nông
-        (XGBoost) mà bất lợi cho mô hình khai thác được thông tin vị trí (RF).
+        cây chứ không bằng điều chuẩn từng cây; khi số cây đã đủ lớn, đổi siêu
+        tham số chỉ thay đổi rất ít. Tương tự, dự đoán hai chiều không hiệu quả
+        vì mô hình chưa từng thấy thứ tự ngược khi học.
   \item Soft Voting hiệu quả vì hai mô hình thành phần đủ tốt và có kiểu lỗi
         khác nhau (bagging/boosting, hai biểu diễn đặc trưng khác nhau).
 \end{itemize}
@@ -2780,14 +2738,14 @@ XGBoost giảm xuống 0,715 nhưng vượt mô hình lối tắt. Như vậy:
   \caption{Đánh đổi giữa các mô hình ứng viên}
   \label{tab:chonmohinh}
   \small
-  \begin{tabularx}{\textwidth}{l c c c >{\raggedright\arraybackslash}X}
+  \begin{tabularx}{\textwidth}{l c c >{\raggedright\arraybackslash}X}
     \toprule
-    \textbf{Mô hình} & \textbf{ROC-AUC CV} & \textbf{ĐLC} & \textbf{Fit (s/fold)} & \textbf{Khả năng diễn giải, triển khai} \\
+    \textbf{Mô hình} & \textbf{ROC-AUC CV} & \textbf{ĐLC} & \textbf{Khả năng diễn giải, triển khai} \\
     \midrule
-    Voting RF + XGBoost & 0,885 & 0,002 & 537 & Tốt nhất, ổn định nhất; mô hình lớn (RF 500 cây sâu), chậm hơn \\
-    XGBoost tối ưu & 0,881 & 0,001 & 59 & Gần bằng Voting, nhanh gấp 9 lần, gọn; có độ quan trọng đặc trưng \\
-    Extra Trees & 0,863 & 0,002 & 137 & Không cần tối ưu, nhưng kém hơn rõ rệt \\
-    Random Forest tối ưu & 0,859 & 0,002 & 477 & Chậm, tối ưu gần như không cải thiện \\
+    Voting RF + XGBoost & 0,885 & 0,002 & Tốt nhất, ổn định nhất; mô hình lớn (RF 500 cây sâu), chi phí huấn luyện cao nhất \\
+    XGBoost tối ưu & 0,881 & 0,001 & Gần bằng Voting, mô hình gọn và nhẹ hơn nhiều; có độ quan trọng đặc trưng \\
+    Extra Trees & 0,863 & 0,002 & Không cần tối ưu, nhưng kém hơn rõ rệt \\
+    Random Forest tối ưu & 0,859 & 0,002 & Chi phí cao, tối ưu gần như không cải thiện \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -2795,9 +2753,9 @@ XGBoost giảm xuống 0,715 nhưng vượt mô hình lối tắt. Như vậy:
 Nhóm chọn Soft Voting RF + XGBoost làm mô hình cuối vì có ROC-AUC, F1,
 Recall cao nhất cả trong kiểm định chéo và trên tập kiểm tra, và ổn định nhất qua
 các fold; với ứng dụng sàng lọc tương tác thuốc, mô hình được huấn luyện một lần
-nên thời gian huấn luyện lớn hơn là chấp nhận được. Khi cần mô hình gọn và nhanh
+nên chi phí huấn luyện lớn hơn là chấp nhận được. Khi cần mô hình gọn và nhanh
 (ví dụ tích hợp vào ứng dụng), XGBoost tối ưu là phương án thay thế: chỉ
-kém 0,004 ROC-AUC nhưng nhanh gấp 9 lần.
+kém 0,004 ROC-AUC nhưng gọn và rẻ hơn nhiều về chi phí huấn luyện.
 
 % =====================================================================
 %  KẾT LUẬN
@@ -2828,9 +2786,10 @@ kém 0,004 ROC-AUC nhưng nhanh gấp 9 lần.
         thuốc chứ không phải từ cấu trúc.
   \item Hiệu năng giảm mạnh khi cả hai thuốc đều mới (ROC-AUC khoảng 0,71).
   \item Biểu diễn ghép nối phụ thuộc thứ tự hai thuốc; tăng cường dữ liệu bằng nhân
-        đôi thứ tự chưa thực hiện được do giới hạn bộ nhớ (8~GB RAM).
+        đôi thứ tự chưa thực hiện được do giới hạn bộ nhớ.
   \item Việc tìm siêu tham số chạy trên tập con 30.000 mẫu với số cấu hình nhỏ (6--10)
-        do giới hạn thời gian; độ sâu tối ưu của XGBoost nằm ở biên không gian tìm kiếm.
+        do giới hạn tài nguyên tính toán; độ sâu tối ưu của XGBoost nằm ở biên không
+        gian tìm kiếm.
 \end{itemize}
 
 \section*{3. Hướng phát triển}
@@ -2863,12 +2822,6 @@ T.~Chen, C.~Guestrin (2016), ``XGBoost: A scalable tree boosting system'',
 in \textit{Proceedings of the 22nd ACM SIGKDD International Conference on
 Knowledge Discovery and Data Mining}, pp.~785--794.
 
-\bibitem{cheng2014}
-F.~Cheng, Z.~Zhao (2014), ``Machine learning-based prediction of drug--drug
-interactions by integrating drug phenotypic, therapeutic, chemical, and genomic
-properties'', \textit{Journal of the American Medical Informatics Association},
-vol.~21, no.~e2, pp.~e278--e286.
-
 \bibitem{cortes1995}
 C.~Cortes, V.~Vapnik (1995), ``Support-vector networks'', \textit{Machine
 Learning}, vol.~20, no.~3, pp.~273--297.
@@ -2886,11 +2839,6 @@ and Computer Sciences}, vol.~42, no.~6, pp.~1273--1280.
 \bibitem{geurts2006}
 P.~Geurts, D.~Ernst, L.~Wehenkel (2006), ``Extremely randomized trees'',
 \textit{Machine Learning}, vol.~63, no.~1, pp.~3--42.
-
-\bibitem{gottlieb2012}
-A.~Gottlieb, G.~Y.~Stein, Y.~Oron, E.~Ruppin, R.~Sharan (2012), ``INDI: a
-computational framework for inferring drug interactions and their associated
-recommendations'', \textit{Molecular Systems Biology}, vol.~8, Article 592.
 
 \bibitem{rdkit}
 G.~Landrum, ``RDKit: Open-source cheminformatics'', \url{https://www.rdkit.org}.
@@ -2926,27 +2874,10 @@ J.~Y.~Ryu, H.~U.~Kim, S.~Y.~Lee (2018), ``Deep learning improves prediction of
 drug--drug and drug--food interactions'', \textit{Proceedings of the National
 Academy of Sciences}, vol.~115, no.~18, pp.~E4304--E4311.
 
-\bibitem{vilar2012}
-S.~Vilar, R.~Harpaz, E.~Uriarte, L.~Santana, R.~Rabadan, C.~Friedman (2012),
-``Drug--drug interaction through molecular structure similarity analysis'',
-\textit{Journal of the American Medical Informatics Association}, vol.~19,
-no.~6, pp.~1066--1074.
-
-\bibitem{weininger1988}
-D.~Weininger (1988), ``SMILES, a chemical language and information system.
-1: Introduction to methodology and encoding rules'', \textit{Journal of Chemical
-Information and Computer Sciences}, vol.~28, no.~1, pp.~31--36.
-
 \bibitem{wishart2018}
 D.~S.~Wishart \textit{et al.} (2018), ``DrugBank 5.0: a major update to the
 DrugBank database for 2018'', \textit{Nucleic Acids Research}, vol.~46,
 no.~D1, pp.~D1074--D1082.
-
-\bibitem{zhang2017}
-W.~Zhang, Y.~Chen, F.~Liu, F.~Luo, G.~Tian, X.~Li (2017), ``Predicting
-potential drug-drug interactions by integrating chemical, biological,
-phenotypic and network data'', \textit{BMC Bioinformatics}, vol.~18,
-Article 18.
 
 \bibitem{zitnik2018}
 M.~Zitnik, M.~Agrawal, J.~Leskovec (2018), ``Modeling polypharmacy side effects
@@ -2955,5 +2886,37 @@ pp.~i457--i466.
 
 \end{thebibliography}
 
+% =====================================================================
+%  PHỤ LỤC
+% =====================================================================
+\unnumberedchapter{PHỤ LỤC}
+
+Toàn bộ mã nguồn, dữ liệu và mã nguồn LaTeX của báo cáo được lưu tại kho mã
+nguồn sau:
+
+\begin{center}
+\url{https://github.com/sakhua/ML_Pro}
+\end{center}
+
+\noindent Cấu trúc kho:
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Thư mục, tệp} & \textbf{Nội dung} \\
+    \midrule
+    \texttt{src/} & Mã trích xuất dữ liệu từ DrugBank và mô-đun sinh vân tay phân tử, đặc trưng cặp thuốc \\
+    \texttt{notebooks/} & Ba notebook theo thứ tự: khảo sát và tiền xử lý; huấn luyện và đánh giá; tối ưu và cải tiến \\
+    \texttt{data/raw/} & Bảng thuốc và bảng cặp tương tác trích xuất từ DrugBank 5.1 \\
+    \texttt{data/processed/} & Bảng thuốc sau làm sạch và bộ 100.000 cặp dùng để huấn luyện \\
+    \texttt{results/} & Số liệu kết quả kiểm định chéo, dự đoán trên tập kiểm tra \\
+    \texttt{LaTeX/} & Mã nguồn báo cáo và toàn bộ hình vẽ \\
+    \texttt{requirements.txt} & Danh sách thư viện và phiên bản cần cài \\
+    \texttt{README.md} & Hướng dẫn cài đặt và chạy lại toàn bộ thực nghiệm \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \end{document}
